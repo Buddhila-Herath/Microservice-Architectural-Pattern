@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway
+  cloud:
+    gateway:
+      routes:
+        - id: order-service
+          uri: https://order-service.internal.kindstone-908ddbd0.centralindia.azurecontainerapps.io
+          predicates:
+            - Path=/orders/**
+
+        - id: inventory-service
+          uri: https://inventory-service.internal.kindstone-908ddbd0.centralindia.azurecontainerapps.io
+          predicates:
+            - Path=/inventory/**
+
+        - id: notification-service
+          uri: https://notification-service.internal.kindstone-908ddbd0.centralindia.azurecontainerapps.io
+          predicates:
+            - Path=/notify/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
